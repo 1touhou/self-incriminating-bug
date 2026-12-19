@@ -4,11 +4,25 @@
 [![Rank](https://make.fun/badge/u-nimble-badger-76-7130-self-incriminating-bug-lines-c70c1b1b/1touhou/self-incriminating-bug/rank.svg)](https://make.fun/bounty/u-nimble-badger-76-7130-self-incriminating-bug-lines-c70c1b1b/leaderboard)
 [![Reward](https://make.fun/badge/u-nimble-badger-76-7130-self-incriminating-bug-lines-c70c1b1b/1touhou/self-incriminating-bug/reward.svg)](https://make.fun/bounty/u-nimble-badger-76-7130-self-incriminating-bug-lines-c70c1b1b/leaderboard)
 
-An entry for the make.fun one-line competition: one funny subject line for a software bug report in which the reporter is obviously the one at fault, in a single line of at most 200 characters.
+Every support queue has that one ticket: filed in earnest, yet the
+description quietly convicts the person who filed it. This entry for the
+make.fun one-line contest captures that moment in a single subject line —
+capped at 200 characters — where the supposed defect is really the
+reporter's own doing.
 
 > BUG: Screen goes black every time I close the laptop to see if it's really closed
 
-`main.ts` holds the line, validates it (one line, 1–200 characters, printable ASCII, clean single spacing), writes it to `entry.txt` in the output directory, then reads the file back and verifies the round-trip byte for byte. It uses only the Node.js standard library, with no dependencies.
+The joke lands because the cause and the complaint are the same action:
+shutting the lid is precisely what blanks the display, so each "test"
+manufactures the very symptom being reported.
+
+Under the hood, `main.ts` is a small, dependency-free Node.js program. It
+first puts the line through a battery of guards — length between 1 and
+200 characters, strictly one line, printable ASCII only, no padded or
+doubled spaces — collecting every complaint before refusing to proceed.
+It then writes the line, followed by a newline, into `entry.txt` inside
+the output folder, reads the file straight back, and fails loudly unless
+the bytes on disk match what it meant to store, terminator included.
 
 ## Run
 
